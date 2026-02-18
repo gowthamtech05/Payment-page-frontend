@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light & Clean Payment UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            --card-bg: #ffffff;
+            --primary-blue: #2563eb;
+            --primary-hover: #1d4ed8;
+            --input-bg: #f8fafc;
+            --input-border: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .payment-card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            animation: slideIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 26px;
+            margin: 0;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            padding-left: 4px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input,
+        select {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1.5px solid var(--input-border);
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.25s ease;
+            color: var(--text-main);
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary-blue);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .btn-purchase {
+            width: 100%;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-purchase:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-purchase:active {
+            transform: translateY(0);
+        }
+
+        .success-check {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 12px;
+            line-height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="payment-card">
+        <div class="header">
+            <h2>Payment Details</h2>
+            <p class="subtitle">Complete your purchase securely</p>
+        </div>
+
+        <div class="form-group">
+            <label>Payment Method</label>
+            <select>
+                <option>Mastercard xxx4444</option>
+                <option>Visacard xxx1234</option>
+                <option>UPI ID</option>
+            </select>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="Enter your first name">
+            </div>
+            <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Enter your last name">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" placeholder="xxxx xxxx xxxx xxxx" id="cardNumber">
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Expiration Date</label>
+                <input type="text" placeholder="MM / YY">
+            </div>
+            <div class="form-group">
+                <label>CVV Code</label>
+                <input type="password" placeholder="">
+            </div>
+        </div>
+
+        <button class="btn-purchase" onclick="handlePayment(this)">
+            <span>Pay RS.100.00</span>
+            <div class="success-check" id="check">✓</div>
+        </button>
+    </div>
+
+    <script>
+        function handlePayment(btn) {
+            const span = btn.querySelector('span');
+            const check = document.getElementById('check');
+
+            span.innerText = "Processing...";
+            btn.style.pointerEvents = "none";
+
+            setTimeout(() => {
+                span.innerText = "Paid Successfully";
+                btn.style.background = "#059669";
+                check.style.display = "block";
+
+                document.querySelector('.payment-card').style.transform = "scale(1.02)";
+
+                setTimeout(() => {
+                    location.reload();
+                }, 2500);
+            }, 1800);
+        }
+
+
+    </script>
+
+</body>
+
+</html>
